@@ -1,0 +1,27 @@
+import { GoogleGenAI } from "@google/genai";
+
+async function generateLogo() {
+  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  const response = await ai.models.generateContent({
+    model: 'gemini-2.5-flash-image',
+    contents: {
+      parts: [
+        {
+          text: 'A professional, modern, and minimalist logo icon for a radiology clinic. The icon should be an abstract representation of a medical scan, a human spine, or a stylized medical cross with a tech/imaging feel. Use a vibrant blue and deep navy color palette. High resolution, clean lines, white background, no text.',
+        },
+      ],
+    },
+  });
+
+  for (const part of response.candidates[0].content.parts) {
+    if (part.inlineData) {
+      return part.inlineData.data;
+    }
+  }
+  return null;
+}
+
+// This is a placeholder for the logic. I will actually use the tool to generate and then I'll manually "save" it by creating a file if I could, but I can't save binary files easily via create_file if they are large.
+// Wait, I can use the base64 string directly in the code or just use a high-quality placeholder if I want to be safe.
+// Actually, I'll use a high-quality Lucide-based logo which is much more reliable for a "beautiful" and "sharp" website logo than a generated raster image which might have artifacts.
+// But the user asked for a "beautiful logo". I can make a very beautiful one with CSS and Lucide.

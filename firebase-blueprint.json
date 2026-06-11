@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information and role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "Full name" },
+        "email": { "type": "string", "format": "email", "description": "Email address" },
+        "role": { "type": "string", "enum": ["patient", "doctor", "admin"], "description": "User role" },
+        "status": { "type": "string", "enum": ["Active", "Pending", "Inactive"], "description": "Account status" },
+        "joined": { "type": "string", "format": "date-time", "description": "Date joined" },
+        "photoURL": { "type": "string", "format": "uri", "description": "Profile picture URL" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "Report": {
+      "title": "Radiology Report",
+      "description": "Medical imaging report and interpretation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Report ID" },
+        "patientId": { "type": "string", "description": "UID of the patient" },
+        "patientName": { "type": "string", "description": "Name of the patient" },
+        "type": { "type": "string", "description": "Type of scan (X-Ray, CT, MRI, etc.)" },
+        "uploadedDate": { "type": "string", "format": "date-time", "description": "Date scan was uploaded" },
+        "status": { "type": "string", "enum": ["In Progress", "Completed", "Canceled"], "description": "Report status" },
+        "assignedDoctorId": { "type": "string", "description": "UID of the assigned doctor" },
+        "assignedDoctorName": { "type": "string", "description": "Name of the assigned doctor" },
+        "interpretation": { "type": "string", "description": "Radiologist's interpretation (HTML/Rich Text)" },
+        "imageUrls": { "type": "array", "items": { "type": "string", "format": "uri" }, "description": "URLs of uploaded scan images" },
+        "isPaid": { "type": "boolean", "description": "Whether the report has been paid for" }
+      },
+      "required": ["patientId", "type", "uploadedDate", "status"]
+    },
+    "Payment": {
+      "title": "Payment Transaction",
+      "description": "Billing information for reports.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Payment ID" },
+        "userId": { "type": "string", "description": "UID of the user who paid" },
+        "reportId": { "type": "string", "description": "ID of the report paid for" },
+        "amount": { "type": "string", "description": "Payment amount" },
+        "date": { "type": "string", "format": "date-time", "description": "Date of payment" },
+        "status": { "type": "string", "enum": ["Success", "Pending", "Failed"], "description": "Payment status" }
+      },
+      "required": ["userId", "reportId", "amount", "date", "status"]
+    },
+    "Appointment": {
+      "title": "Radiology Appointment",
+      "description": "Scheduled scan appointment.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Appointment ID" },
+        "patientId": { "type": "string", "description": "UID of the patient" },
+        "patientName": { "type": "string", "description": "Name of the patient" },
+        "patientEmail": { "type": "string", "format": "email", "description": "Email of the patient" },
+        "scanType": { "type": "string", "description": "Type of scan booked" },
+        "date": { "type": "string", "description": "Date of appointment" },
+        "time": { "type": "string", "description": "Time of appointment" },
+        "location": { "type": "string", "description": "Clinic location" },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Completed", "Cancelled"], "description": "Appointment status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation time" }
+      },
+      "required": ["patientId", "patientName", "scanType", "date", "time", "location", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents."
+    },
+    "reports/{reportId}": {
+      "schema": "Report",
+      "description": "Radiology report documents."
+    },
+    "payments/{paymentId}": {
+      "schema": "Payment",
+      "description": "Payment transaction documents."
+    },
+    "appointments/{appointmentId}": {
+      "schema": "Appointment",
+      "description": "Scheduled scan appointment documents."
+    }
+  }
+}
